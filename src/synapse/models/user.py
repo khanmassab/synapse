@@ -9,3 +9,4 @@ class User(Base):
     full_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
     user_name: Mapped[str] = mapped_column(String(100), unique=True)
     hashed_password: Mapped[str] = mapped_column(String(255))
+    is_active: Mapped[bool] = mapped_column(default=True)
