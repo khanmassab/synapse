@@ -4,7 +4,10 @@ class Settings(BaseSettings):
     postgres_url: str
     redis_url: str
 
-    class Config:
-        env_file = ".env"
+    @property
+    def postgres_url_sync(self) -> str:
+        return self.postgres_url.replace("+asyncpg", "")
+    
+    model_config = {"env_file": ".env"}
 
 settings = Settings()

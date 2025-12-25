@@ -1,13 +1,15 @@
 from sqlalchemy.ext.asyncio import create_async_engine
-from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 from synapse.config.config import settings
 
+# create db engine
 engine = create_async_engine(
     settings.postgres_url,
     echo=False
 )
+
+# create 
 
 async def ping_db() -> None:
     try:
