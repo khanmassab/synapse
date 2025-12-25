@@ -1,0 +1,24 @@
+[project]
+name = "synapse"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Massab Khan", email = "massab725@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "asyncpg>=0.31.0",
+    "fastapi>=0.127.0",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.12.0",
+    "redis>=7.1.0",
+    "sqlalchemy[asyncio]>=2.0.45",
+    "uvicorn[standard]>=0.40.0",
+]
+
+[project.scripts]
+synapse = "synapse:main"
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"
