@@ -3,6 +3,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     postgres_url: str
     redis_url: str
+    jwt_secret: str
 
     @property
     def postgres_url_sync(self) -> str:
